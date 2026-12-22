@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2 — 22/12/2026
+
+- Alvos de toque com no mínimo 44 px (links de texto, menu mobile, links e botões do rodapé, perguntas do FAQ).
+- Legendas das fotos com 13 px (antes abaixo de 12 px).
+
 ## 1.2.0 — 22/12/2026
 
 - Redesign visual exclusivo: conceito água: aqua profundo e coral; assinatura visual: formato de gota em foto, cartões e ícones.
