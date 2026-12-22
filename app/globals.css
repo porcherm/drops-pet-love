@@ -770,51 +770,24 @@ select {
   }
 }
 
-:root {
-  --primary: #1c746e;
-  --dark: #164749;
-  --background: #f3faf8;
-  --ink: #123e41;
-  --surface: #dcf2ee;
-  --muted: #446264;
-  --button-text: #fff;
-}
-.drops {
-  --button-radius: 10px;
-  --image-radius: 32px 5px 32px 5px;
-  --card-radius: 16px;
-  --card-bg: #fff;
-}
-.drops-hero {
-  background: linear-gradient(110deg, #ddf1ed, #f6fcfa);
-}
-.drops-hero .photo {
-  border: 8px solid white;
-}
-.drops h1 {
-  font-size: clamp(3rem, 6vw, 6rem);
-  letter-spacing: -0.065em;
-}
-.drops-info {
-  background: #fce9e3;
-}
-.drops .offer-card {
-  border-top: 4px solid #1c746e;
-}
-.drops .offer-icon {
-  border-radius: 50%;
-}
-.info-stack {
+/* Blocos auxiliares de estrutura (cada tema os personaliza abaixo) */
+.info-stack,
+.pickup-flow,
+.clinical-list {
   display: grid;
   gap: 1rem;
 }
-.info-stack > div {
+.info-stack > div,
+.pickup-flow > div,
+.clinical-list > div {
   padding: 1.2rem;
   border: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
   border-radius: var(--card-radius, 14px);
-  background: var(--background);
+  background: var(--card-bg, var(--background));
 }
-.info-stack p {
+.info-stack p,
+.pickup-flow p,
+.clinical-list p {
   margin-top: 0.5rem;
   color: var(--muted);
 }
@@ -834,18 +807,326 @@ select {
   .editorial {
     grid-template-columns: 1fr;
   }
-  .hero-inner:has(> .photo:first-child) > .hero-copy {
-    grid-row: 1;
+}
+
+footer .btn.btn-secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  box-shadow: none;
+}
+footer .btn.btn-secondary:hover {
+  background: transparent;
+  color: inherit;
+  transform: none;
+  text-decoration: underline;
+}
+
+/* Menu do celular: abre com mola a partir do botão e os links entram em cascata;
+   o link atual vira uma pílula (mesmo recurso de "rótulo que se expande" do app de orçamentos). */
+@media (max-width: 700px) {
+  nav {
+    --mola: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+    transform-origin: top right;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease-in,
+      visibility 0s;
   }
-  .hero-inner:has(> .photo:first-child) > .photo {
-    grid-row: 2;
+  nav.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.45s var(--mola),
+      visibility 0s;
+  }
+  nav a {
+    border-bottom: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      background-color 0.25s ease;
+  }
+  nav.open a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease calc(var(--i, 0) * 55ms + 80ms),
+      transform 0.45s var(--mola) calc(var(--i, 0) * 55ms + 80ms),
+      background-color 0.25s ease;
+  }
+  nav a:nth-child(2) { --i: 1; }
+  nav a:nth-child(3) { --i: 2; }
+  nav a:nth-child(4) { --i: 3; }
+  nav a:nth-child(5) { --i: 4; }
+  nav a:nth-child(6) { --i: 5; }
+  nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  nav a:active {
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  nav,
+  nav.open,
+  nav a,
+  nav.open a {
+    transition: none;
+    transform: none;
   }
 }
 
+/* Drops Pet Love — pet shop e veterinária: aqua profundo e coral.
+   Assinatura: forma de gota (um canto reto) em fotos, cartões e ícones; onda no hero. */
+:root {
+  --primary: #0a6a86;
+  --dark: #08303f;
+  --background: #f1fbfd;
+  --ink: #0a2f3f;
+  --surface: #d4f0f6;
+  --muted: #3e5f6c;
+  --button-text: #fff;
+  --coral: #ff6b57;
+}
+.drops {
+  --button-radius: 999px;
+  --image-radius: 50% 50% 50% 6%;
+  --card-radius: 32px 32px 32px 6px;
+  --icon-radius: 50% 50% 50% 0;
+  --footer-bg: #06222e;
+  --card-bg: #fff;
+}
+.drops h1,
+.drops h2,
+.drops h3,
+.drops .brand strong {
+  font-family: var(--serif), Verdana, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.drops h1 {
+  font-size: clamp(2.9rem, 6vw, 5.4rem);
+  line-height: 1;
+  max-width: 11ch;
+}
+.drops h2 {
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+}
+.drops h3 {
+  font-size: 1.3rem;
+}
+.drops .eyebrow {
+  display: inline-block;
+  background: var(--coral);
+  color: var(--ink);
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px 999px 999px 4px;
+  letter-spacing: 0.06em;
+}
+.drops .btn {
+  font-weight: 700;
+}
+.drops .btn-secondary {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+.drops .btn-secondary:hover {
+  background: var(--primary);
+  color: #fff;
+}
+.drops .demo-notice {
+  background: #06222e;
+}
+.drops header {
+  background: var(--background);
+  border-bottom: 0;
+}
+.drops .brand-mark {
+  border-radius: 50% 50% 50% 0;
+  font-family: var(--serif);
+}
+.drops nav a {
+  font-weight: 600;
+}
+.drops nav a[aria-current="page"],
+.drops nav a:hover {
+  border-color: var(--coral);
+}
+
+/* Hero com onda inferior */
+.drops-hero {
+  position: relative;
+  background: var(--surface);
+  padding-bottom: 56px;
+}
+.drops-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 56px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 28 C240 70 480 -14 720 28 S1200 70 1440 28 V56 H0Z' fill='%23f1fbfd'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.drops-hero .hero-inner {
+  grid-template-columns: 1.1fr 0.9fr;
+}
+.drops-hero .hero-description {
+  color: var(--ink);
+}
+.drops-hero .photo {
+  box-shadow: 0 0 0 10px #fff, 0 0 0 14px var(--coral);
+  margin: 14px;
+}
+.drops-hero .photo figcaption {
+  bottom: 6%;
+  left: 12%;
+  right: 12%;
+  border-radius: 999px;
+}
+
+/* Cartões em forma de gota */
+.drops .offer-card {
+  border: 2px solid var(--surface);
+  box-shadow: 0 10px 0 -4px var(--surface);
+  padding: 1.8rem 1.6rem 1.6rem;
+  transition: border-color 0.2s;
+}
+.drops .offer-card:hover {
+  border-color: var(--primary);
+}
+.drops .offer-icon {
+  background: var(--primary);
+  color: #fff;
+}
+.drops .offer-card .tag {
+  color: var(--primary);
+  font-weight: 700;
+}
+.drops .section-heading h2::before {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 0.7rem;
+  background: var(--coral);
+  border-radius: 50% 50% 50% 0;
+}
+
+/* Informações em bolhas escalonadas */
+.drops-info {
+  background: var(--surface);
+  margin-top: 2rem;
+}
+.drops .info-stack {
+  gap: 1.1rem;
+}
+.drops .info-stack > div {
+  border: 0;
+  background: #fff;
+  border-radius: 32px 32px 32px 6px;
+  box-shadow: 0 8px 0 -3px #fff;
+  max-width: 90%;
+}
+.drops .info-stack > div:nth-child(even) {
+  margin-left: auto;
+  border-radius: 32px 32px 6px 32px;
+  background: var(--primary);
+  color: #fff;
+  --muted: #dff4f8;
+}
+
+/* Passos em gotas numeradas */
+.drops .process {
+  background: var(--background);
+}
+.drops .steps {
+  counter-reset: passo;
+}
+.drops .steps li {
+  counter-increment: passo;
+  border-top: 0;
+  padding: 0;
+}
+.drops .steps .step-icon {
+  display: none;
+}
+.drops .steps li::before {
+  content: counter(passo);
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin-bottom: 1rem;
+  background: var(--coral);
+  color: var(--ink);
+  border-radius: 50% 50% 50% 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.drops .contact-panel {
+  background: #08303f;
+  --ink: #f1fbfd;
+  --muted: #bfe3ec;
+  --primary: #ff6b57;
+  --button-text: #08303f;
+  color: #f1fbfd;
+}
+.drops .contact-panel .btn-secondary {
+  color: #f1fbfd;
+  border-color: #f1fbfd;
+}
+.drops .contact-panel .location {
+  border-left-color: rgba(241, 251, 253, 0.3);
+}
+.drops summary {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+.drops details {
+  border-bottom: 2px solid var(--surface);
+}
+.drops footer {
+  border-top: 0;
+}
+.drops .float {
+  background: var(--coral);
+  color: var(--ink);
+  border: 0;
+  border-radius: 50% 50% 50% 0;
+}
+
 @media (max-width: 700px) {
-  .drops .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    min-height: 0;
+  .drops h1 {
+    font-size: clamp(2.7rem, 12vw, 3.8rem);
+  }
+  .drops-hero {
+    padding-bottom: 40px;
+  }
+  .drops-hero .photo {
+    box-shadow: 0 0 0 6px #fff, 0 0 0 9px var(--coral);
+    margin: 10px;
+  }
+  .drops .info-stack > div {
+    max-width: 100%;
   }
 }
