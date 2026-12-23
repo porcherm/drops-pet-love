@@ -26,6 +26,17 @@ export default function Home() {
         </div>
       </section>
       <OfferGrid title="Encontre a área de cuidado" />
+      <section className="section drops-journey">
+        <div className="wrap">
+          <p className="eyebrow">Uma jornada de cuidado</p>
+          <h2>Escolha o próximo passo do seu pet.</h2>
+          <div className="info-stack">
+            <div><h3>Precisa de orientação?</h3><p>Consulte as possibilidades de atendimento veterinário.</p></div>
+            <div><h3>Precisa de higiene?</h3><p>Veja as opções de banho e tosa disponíveis.</p></div>
+            <div><h3>Precisa de um item?</h3><p>Converse com a equipe sobre produtos para pets.</p></div>
+          </div>
+        </div>
+      </section>
       <section className="section drops-info">
         <div className="wrap split-story">
           <div>
